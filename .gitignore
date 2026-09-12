@@ -1,0 +1,20 @@
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# Local database configuration
+inc/database.php
+inc/database_local.php
+
+# XAMPP/local files
+xampp/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,170 @@
+/* ================================================
+   AULMS – ADMIN DASHBOARD STYLES
+   (Header & footer come from aulms.css)
+   ================================================ */
+
+/* Main admin container from inc/header.php
+   <main class="container my-4" id="admin-main">
+   - Reduce Bootstrap top margin so it sits closer to header
+*/
+#admin-main {
+  margin-top: 0.75rem;  /* smaller gap under navbar */
+  margin-bottom: 1.5rem;
+}
+
+/* First heading on admin pages – no extra top space */
+#admin-main > h1:first-of-type {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+/* Optional wrapper to keep very wide screens tidy */
+.admin-page-inner {
+  max-width: 100%;      /* was 1100px */
+  margin: 0 auto;
+}
+
+/* Wrap for admin forms (Create User, Add Book, etc.) */
+.admin-form-wrap {
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Softer card corners on forms */
+.admin-form-wrap .card {
+  border-radius: 0.75rem;
+}
+
+/* ================================================
+   Admin visual styles (tables, toolbar, stats, etc.)
+   ================================================ */
+
+.admin-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Title + top toolbar area */
+.admin-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Toolbar with Add / Edit / Delete / Return buttons */
+.admin-toolbar {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+/* Manage books/users table wrapper */
+.admin-table-wrapper {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  padding: 1rem 1rem 0.25rem;
+}
+/* Make the admin View Books table broader */
+.admin-books-table {
+  min-width: 1400px;  /* adjust as you like */
+}
+
+/* Optional: give each cell more horizontal padding so it feels more “open” */
+.admin-books-table th,
+.admin-books-table td {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* ID / ISBN / language small width */
+.admin-table-wrapper table th:nth-child(1),
+.admin-table-wrapper table th:nth-child(2),
+.admin-table-wrapper table td:nth-child(1),
+.admin-table-wrapper table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* Small cover image cell */
+.book-cover-img {
+  height: 60px;
+  width: auto;
+  border-radius: 0.35rem;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+/* Search box row on manage books page */
+.admin-search-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* Filter dropdown (All status) */
+.admin-filter-select {
+  max-width: 160px;
+}
+
+/* Admin dashboard “stats” cards */
+.admin-stat-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.admin-stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.admin-stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Pagination / footer row under table */
+.admin-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Make long titles wrap nicely */
+.admin-table-wrapper table td {
+  vertical-align: middle;
+}
+
+/* Confirmation message at top of page (e.g. ?msg=returned) */
+.admin-alert {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Responsive tweaks (tablets & phones) ---------- */
+@media (max-width: 768px) {
+  #admin-main {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .admin-page-inner,
+  .admin-form-wrap {
+    max-width: 100%;
+  }
+
+  .admin-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

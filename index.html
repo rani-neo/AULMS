@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LMS – Australian University Library</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Main LMS styles -->
+  <link rel="stylesheet" href="/AULMS/css/aulms.css">
+   <style>
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-circle {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #1877f2; /* Facebook blue */
+    }
+
+    /* Second icon (X / Twitter) */
+    .footer-social .social-circle:nth-child(2) {
+      background-color: #000000; /* black circle */
+    }
+  </style>
+</head>
+
+<body class="landing-body">
+
+  <!-- NAVBAR (fixed by CSS) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <!-- Brand + logo -->
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="/AULMS/index.html">
+        <img
+          src="/AULMS/images/aulms_logo.jpg"
+          alt="Australian University Library logo"
+          class="me-2 header-logo"
+        >
+        <span>Australian University Library</span>
+      </a>
+
+      <!-- Toggler for small screens -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Right-hand buttons -->
+      <div id="mainNav" class="collapse navbar-collapse">
+        <div class="ms-auto d-flex gap-2">
+          <a href="/AULMS/signup.php" class="btn btn-outline-primary btn-sm">Sign Up</a>
+          <a href="/AULMS/login.php" class="btn btn-outline-primary btn-sm">Login</a>
+          <a href="/AULMS/User_dashboard/browse_book.php" class="btn btn-outline-primary btn-sm">Browse Books</a>
+          <a href="/AULMS/logout.php" class="btn btn-primary btn-sm">Logout</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (body scrolls, header/footer fixed) -->
+  <main id="main" role="main">
+
+    <!-- Welcome + Hero -->
+    <section class="text-center pt-5" aria-labelledby="welcome-title">
+      <div class="container">
+        <h1 id="welcome-title" class="h4 mb-3">
+          Welcome to Australian University Library Management System
+        </h1>
+      </div>
+
+      <!-- Full-width hero banner -->
+      <div class="w-100"
+           style="
+             height: 460px;
+             background-image: url('images/irfan-syahmi-2akS_o9-joE-unsplash.jpg');
+             background-size: cover;
+             background-position: center;
+           ">
+      </div>
+    </section>
+
+    <!-- Text + book cards -->
+    <section class="py-4" aria-labelledby="just-arrived-heading">
+      <div class="container">
+
+        <section class="text-center mb-4">
+          <p class="text-muted mb-0">
+            Discover new arrivals and manage your library account online.
+          </p>
+        </section>
+
+        <div class="text-center mb-3">
+          <h2 id="just-arrived-heading" class="h6 text-uppercase text-muted mb-0">Just arrived</h2>
+        </div>
+
+        <div class="row g-3">
+          <!-- Book 1 -->
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body d-flex">
+                <div class="me-3">
+                  <img src="images/an_inconvenient_truth.png"
+                       alt="Great Expectations cover"
+                       style="width:80px;height:110px;object-fit:cover;border-radius:.25rem;border:1px solid #e5e7eb;">
+                </div>
+                <div>
+                  <h3 class="h6 mb-1">Great Expectations</h3>
+                  <p class="small text-muted mb-2">By Charles Dickens · Fiction</p>
+                  <p class="small mb-0">
+                    A classic coming-of-age story about ambition, loyalty and the surprises of fate.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Book 2 -->
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body d-flex">
+                <div class="me-3">
+                  <img src="images/anna_karenina.png"
+                       alt="An Inconvenient Truth cover"
+                       style="width:80px;height:110px;object-fit:cover;border-radius:.25rem;border:1px solid #e5e7eb;">
+                </div>
+                <div>
+                  <h3 class="h6 mb-1">An Inconvenient Truth</h3>
+                  <p class="small text-muted mb-2">By Al Gore · Non-fiction</p>
+                  <p class="small mb-0">
+                    An accessible look at climate change, its impact, and why action is urgent.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Book 3 -->
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body d-flex">
+                <div class="me-3">
+                  <img src="images/great_expection.png"
+                       alt="Oxford Dictionary cover"
+                       style="width:80px;height:110px;object-fit:cover;border-radius:.25rem;border:1px solid #e5e7eb;">
+                </div>
+                <div>
+                  <h3 class="h6 mb-1">Oxford Dictionary</h3>
+                  <p class="small text-muted mb-2">Oxford Press · Reference</p>
+                  <p class="small mb-0">
+                    A trusted reference for academic writing, research and everyday vocabulary.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Book 4 -->
+          <div class="col-md-6">
+            <article class="card h-100">
+              <div class="card-body d-flex">
+                <div class="me-3">
+                  <img src="images/oxford_dictionary.png"
+                       alt="Anna Karenina cover"
+                       style="width:80px;height:110px;object-fit:cover;border-radius:.25rem;border:1px solid #e5e7eb;">
+                </div>
+                <div>
+                  <h3 class="h6 mb-1">Anna Karenina</h3>
+                  <p class="small text-muted mb-2">By Leo Tolstoy · Classic fiction</p>
+                  <p class="small mb-0">
+                    A richly detailed exploration of love, society and moral choices in 19th-century Russia.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (fixed-bottom by CSS) -->
+
+<footer class="border-top mt-5 py-3 bg-light">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+
+    <!-- Copyright -->
+    <p class="mb-1 mb-md-0 small text-muted">
+      &copy; 2025 Australian University Library
+    </p>
+
+    <!-- Social icons -->
+    <div class="footer-social">
+      <!-- Facebook -->
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook"
+         class="social-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="18" height="18" fill="white" aria-hidden="true">
+          <path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22c4.78-.8 8.44-4.93 8.44-9.93z"/>
+        </svg>
+      </a>
+
+      <!-- X / Twitter -->
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter"
+         class="social-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="18" height="18" fill="white" aria-hidden="true">
+          <path d="M18.244 2H21.5l-7.42 8.5L22.5 22h-6.265l-5.02-6.455L5.5 22H2.243l7.92-9.07L1.5 2h6.358l4.54 5.885L18.244 2zm-2.19 17h1.79L8.06 4h-1.9l9.894 15z"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

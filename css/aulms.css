@@ -1,0 +1,359 @@
+/* =========================================================
+   AULMS – Global Styles
+   Applies to ALL pages (public, user, admin)
+   ========================================================= */
+
+/* ---------- Theme Tokens + Layout ---------- */
+:root {
+  --lms-bg: #f5f7fb;
+  --lms-surface: #ffffff;
+  --lms-border: #e5e7eb;
+  --lms-text: #111827;
+  --lms-muted: #6b7280;
+  --lms-primary: #0d6efd;
+  --lms-primary-soft: rgba(13, 110, 253, 0.08);
+  --lms-danger: #dc3545;
+  --lms-success: #198754;
+
+  --lms-radius-sm: 0.375rem;
+  --lms-radius: 0.75rem;
+  --lms-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --lms-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  /* Layout – aligned to your real navbar/footer height */
+  --header-height: 110px;   /* enough room under fixed navbar */
+  --footer-height: 60px;    /* fixed footer height */
+}
+
+/* ---------- Basics ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+/* BODY scrolls. Header & footer are fixed. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--lms-bg);
+
+  /* This keeps ALL pages clear of the fixed navbar/footer */
+  padding-top: var(--header-height);
+  padding-bottom: var(--footer-height);
+
+  overflow-x: hidden;
+}
+
+/* Fixed navbar at top */
+header,
+.navbar.fixed-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: #ffffff;
+}
+
+/* Fixed footer at bottom */
+footer,
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1020;
+  background-color: #ffffff;
+}
+
+/* Main content – no special positioning */
+main,
+#main {
+  padding: 0 0 32px;
+}
+
+/* Logo */
+.header-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  box-shadow: var(--lms-shadow-sm);
+  background-color: #ffffff;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar .btn {
+  border-radius: 999px;
+}
+
+/* Browse Book button in navbar */
+.browse-btn {
+  border-radius: 999px;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.browse-btn:hover {
+  background-color: #0b5ed7 !important;   /* darker blue on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+}
+
+/* =========================================================
+   Auth pages: Sign up / Login
+   ========================================================= */
+
+/* Sign up page layout */
+.signup-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  padding-top: 0;
+}
+
+.signup-inner {
+  width: 100%;
+  max-width: 480px;
+  margin-top: -2.5rem;   /* pull everything further up */
+}
+
+/* Remove extra space from the Sign Up heading itself */
+.signup-inner h1 {
+  margin-top: 0;         /* kill default browser top margin on h1 */
+  margin-bottom: 1.5rem; /* keep nice gap above the card */
+}
+
+/* Make the signup card sit closer to the header */
+.signup-inner .auth-card {
+  margin-top: 0;         /* override global 3rem */
+}
+
+/* Make login form wider and taller */
+.login-card {
+  max-width: 480px !important;   /* bigger than default 420px */
+  padding: 2rem !important;      /* more breathing room */
+}
+
+/* Card for login / signup forms */
+.auth-card {
+  max-width: 420px;
+  margin: 3rem auto;
+}
+
+/* Wrapper for generic auth layouts */
+body.auth-page {
+  /* slightly smaller top padding so the form
+     sits closer under the header */
+  padding-top: 110px;      /* adjust if needed */
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* form starts under header on small screens */
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .auth-wrapper {
+    align-items: center;
+  }
+}
+
+/* =========================================================
+   Generic Cards / Forms / Buttons
+   ========================================================= */
+
+.lms-card {
+  background-color: var(--lms-surface);
+  border-radius: var(--lms-radius);
+  border: 1px solid var(--lms-border);
+  box-shadow: var(--lms-shadow-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Forms */
+form .form-label {
+  font-weight: 500;
+  color: #374151;
+}
+
+form .form-control {
+  border-radius: var(--lms-radius-sm);
+  border-color: #d1d5db;
+}
+
+form .form-control:focus {
+  border-color: var(--lms-primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Validation message area */
+.form-error {
+  color: var(--lms-danger);
+  font-size: 0.875rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--lms-primary);
+  border-color: var(--lms-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+.btn-outline-primary {
+  border-radius: 999px;
+}
+
+.btn-danger {
+  background-color: var(--lms-danger);
+  border-color: var(--lms-danger);
+}
+
+/* Small pill buttons often used in tables */
+.btn-pill {
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+/* =========================================================
+   Tables & Status badges
+   ========================================================= */
+
+.table-lms {
+  background-color: var(--lms-surface);
+  border-radius: var(--lms-radius);
+  overflow: hidden;
+  box-shadow: var(--lms-shadow-sm);
+}
+
+.table-lms table {
+  margin-bottom: 0;
+}
+
+.table-lms thead {
+  background-color: #f3f4f6;
+}
+
+.table-lms thead th {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table-lms tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Status badges (Available / Onloan / Deleted) */
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-Available {
+  background-color: rgba(25, 135, 84, 0.1);
+  color: var(--lms-success);
+}
+
+.status-Onloan {
+  background-color: rgba(13, 110, 253, 0.1);
+  color: var(--lms-primary);
+}
+
+.status-Deleted {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: var(--lms-danger);
+}
+
+/* ---------- Utility helpers ---------- */
+.text-muted-small {
+  font-size: 0.85rem;
+  color: var(--lms-muted);
+}
+
+.lms-gap-sm {
+  gap: 0.5rem;
+}
+
+.lms-gap-md {
+  gap: 1rem;
+}
+
+/* =========================================================
+   Footer social icons
+   ========================================================= */
+
+.footer-social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.social-circle {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background-color: #1877f2 !important; /* Facebook blue */
+}
+
+/* Twitter (X) icon */
+.footer-social a:nth-child(2) {
+  background-color: #000000 !important;
+}
+
+/* =========================================================
+   Responsive tweaks
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+  .auth-card {
+    margin-top: 2rem;
+  }
+
+  .navbar .btn {
+    margin-top: 0.25rem;
+  }
+}
